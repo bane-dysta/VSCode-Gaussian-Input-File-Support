@@ -1,8 +1,8 @@
 {
 	"name": "gaussian-input-file",
 	"displayName": "Gaussian Input File (gjf)",
-	"description": "Gaussian Input File Syntax Highlight Support",
-	"version": "0.0.2",
+	"description": "Gaussian input highlighting, route completion and diagnostics",
+	"version": "0.1.0",
 	"publisher": "mizu-bai",
 	"engines": {
 		"vscode": "^1.64.0"
@@ -10,6 +10,19 @@
 	"categories": [
 		"Programming Languages"
 	],
+	"scripts": {
+		"test": "node tests/grammar.js",
+		"test:host": "npx --yes --package=@vscode/test-web@0.0.81 vscode-test-web --quality stable --browserType chromium --extensionDevelopmentPath=. --extensionTestsPath=tests/extension.js",
+		"build:wasm-extension": "node tools/build-extension.js"
+	},
+	"main": "./dist/extension.js",
+	"browser": "./dist/extension.js",
+	"activationEvents": ["onLanguage:gjf"],
+	"devDependencies": {
+		"esbuild": "0.25.12",
+		"vscode-oniguruma": "1.7.0",
+		"vscode-textmate": "9.4.0"
+	},
 	"contributes": {
 		"languages": [
 			{
@@ -29,6 +42,10 @@
 				"language": "gjf",
 				"scopeName": "source.gjf",
 				"path": "./syntaxes/gjf.tmLanguage.json"
+			},
+			{
+				"scopeName": "source.gjf.vocabulary",
+				"path": "./syntaxes/gjf-vocabulary.tmLanguage.json"
 			}
 		]
 	},

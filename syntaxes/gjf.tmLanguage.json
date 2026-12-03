@@ -1,131 +1,93 @@
 {
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-	"name": "gjf",
+	"name": "Gaussian Input File",
+	"scopeName": "source.gjf",
 	"patterns": [
-		{ "include": "#com-startup" },
-		{ "include": "#com-route" },
-		{ "include": "#string-double" },
-		{ "include": "#string-single" },
-		{ "include": "#number" },
-		{ "include": "#atom" },
-		{ "include": "#comment" }
+		{ "include": "#comment" },
+		{ "include": "#link1" },
+		{ "include": "#link0" },
+		{ "include": "#route" },
+		{ "include": "#molecule" },
+		{ "include": "#basis-centers" },
+		{ "include": "#strings" },
+		{ "include": "#number" }
 	],
 	"repository": {
-		"com-startup": {
-			"begin": "%",
-			"beginCaptures": {
-				"0": { "name": "storage.type" }
-			},
+		"comment": { "match": "!.*$", "name": "comment.line.gjf" },
+		"link1": { "match": "(?i)^\\s*--link1--\\s*$", "name": "keyword.control.gjf" },
+		"link0": {
+			"begin": "^\\s*(%)([[:alpha:]][[:alnum:]_-]*)",
+			"beginCaptures": { "1": { "name": "storage.type.gjf" }, "2": { "name": "keyword.control.gjf" } },
 			"end": "$",
+			"patterns": [{ "include": "#strings" }, { "include": "#comment" }, { "include": "#number" }]
+		},
+		"route": {
+			"begin": "(?i)^\\s*(#(?:[pnt](?=\\s|$))?)",
+			"beginCaptures": { "1": { "name": "storage.type.gjf" } },
+			"end": "(?i)^(?=\\s*(?:$|--link1--\\s*$))",
 			"patterns": [
-				{ "include": "#com-link-0" },
-				{ "include": "#string-double" },
-				{ "include": "#string-single" },
+				{ "include": "#comment" },
+				{ "include": "#strings" },
+				{ "include": "#slash-basis" },
+				{ "include": "source.gjf.vocabulary#keyword" },
+				{ "include": "source.gjf.vocabulary#method" },
+				{ "include": "source.gjf.vocabulary#basis" },
+				{ "include": "source.gjf.vocabulary#abbreviation" },
+				{ "include": "#assignment" },
+				{ "include": "#arguments" },
 				{ "include": "#number" }
 			]
 		},
-		"com-route": {
-			"begin": "#",
-			"beginCaptures": {
-				"0": { "name": "storage.type" }
-			},
+		"slash-basis": {
+			"match": "(?<!/)/[ \\t]*((?=[[:alnum:]+*-]*[[:alpha:]])[[:alnum:]+*-]+(?:\\([^()\\s]*\\))?)",
+			"captures": { "1": { "name": "support.function.basis.gjf" } }
+		},
+		"assignment": {
+			"match": "=[ \\t]*([[:alpha:]][[:alnum:]_-]*)",
+			"captures": { "1": { "name": "variable.language.gjf" } }
+		},
+		"arguments": {
+			"begin": "\\(",
+			"end": "(?i)\\)|^(?=\\s*(?:$|--link1--\\s*$))",
+			"patterns": [
+				{ "include": "#comment" },
+				{ "include": "#strings" },
+				{ "include": "#slash-basis" },
+				{ "include": "source.gjf.vocabulary#method" },
+				{ "include": "#arguments" },
+				{ "match": "[[:alpha:]][[:alnum:]_-]*", "name": "variable.language.gjf" },
+				{ "include": "#number" }
+			]
+		},
+		"molecule": {
+			"begin": "^\\s*[+-]?\\d+[\\s,]+\\d+(?:[\\s,]+[+-]?\\d+[\\s,]+\\d+)*[ \\t]*(?=!|$)",
+			"beginCaptures": { "0": { "patterns": [{ "include": "#number" }] } },
+			"end": "(?i)^(?=\\s*(?:$|--link1--\\s*$))",
+			"patterns": [
+				{ "include": "#comment" },
+				{ "include": "source.gjf.vocabulary#atom" },
+				{ "include": "#strings" },
+				{ "include": "#number" }
+			]
+		},
+		"basis-centers": {
+			"begin": "^\\s*(?=(?:-?(?:[[:alpha:]]{1,2}|\\d+)[ \\t]+)+0[ \\t]*(?:!.*)?$)",
 			"end": "$",
 			"patterns": [
-				{ "include": "#com-basis" },
-				{ "include": "#com-cmd" },
-				{ "include": "#com-option" },
-				{ "include": "#com-method" },
-				{ "include": "#string-double" },
-				{ "include": "#string-single" }
+				{ "include": "source.gjf.vocabulary#center" },
+				{ "include": "#number" },
+				{ "include": "#comment" }
 			]
 		},
-		"com-option": {
+		"strings": {
 			"patterns": [
-				{ "include": "#scrf" },
-				{ "include": "#guess" },
-				{ "include": "#geometry" },
-				{ "include": "#opt-irc" },
-				{ "include": "#scf" },
-				{ "include": "#integral-cphf" },
-				{ "include": "#population-analysis" },
-				{ "include": "#other" },
-				{ "include": "#td" }
+				{ "begin": "\"", "end": "\"|$", "name": "string.quoted.double.gjf" },
+				{ "begin": "'", "end": "'|$", "name": "string.quoted.single.gjf" }
 			]
-		},
-		"scrf": {
-			"match": "\\b(?i)(scrf|solvent)\\b",
-			"name": "variable.language"
-		},
-		"geometry": {
-			"match": "\\b(?i)(geom|checkpoint|allcheck|connectivity|nodistance)\\b",
-			"name": "variable.language"
-		},
-		"opt-irc": {
-			"match": "\\b(?i)(readopt|calcfc|readfc|rcfc|calcall|symmetry|restart|pseudo|maxpoints|recalc|stepsize|ts|maxstep|eigentest|noeigentest|forward|reverse|z-matrix|modredundant|redundant|cartesian|gediis|rfo|ef)\\b",
-			"name": "variable.language"
-		},
-        "guess": {
-			"match": "\\b(?i)(guess|read|tcheck)\\b",
-			"name": "variable.language"
-		},
-		"scf": {
-			"match": "\\b(?i)(scf|maxcycle|conver|qc)\\b",
-			"name": "variable.language"
-		},
-		"integral-cphf": {
-			"match": "\\b(?i)(integral|int|cphf|grid|fine|finegrid|ultrafine|ultrafinegrid|superfine|superfinegrid|coarse|coarsegrid|sg1|sg1grid)\\b",
-			"name": "variable.language"
-		},
-		"population-analysis": {
-			"match": "\\b(?i)(pop|full|nbo|nbo6|nbo6read)\\b",
-			"name": "variable.language"
-		},
-		"other": {
-			"match": "\\b(?i)nosymm\\b",
-			"name": "variable.language"
-		},
-		"td": {
-			"match": "\\b(?i)(singlets|triplets|root)\\b",
-			"name": "variable.language"
-		},
-		"com-cmd": {
-			"match": "\\b(?i)(irc|opt|fopt|popt|freq|nmr|td)\\b",
-			"name": "keyword.control"
-		},
-		"com-link-0": {
-			"match": "\\b(?i)(nprocshared|mem|chk|oldchk|rwf|lindaworkers|usessh|save|nosave)\\b",
-			"name": "keyword.control"
-		},
-		"com-basis": {
-			"match": "\\b(?i)(sto-3g|3-21g|6-21g|6-31g|6-311g|d95v|d95|shc|cep-4g|cep-31g|cep-121g|lanl2mb|lanl2dz|sddall|sdd|cc-pvdz|cc-pvtz|cc-pvqz|cc-pv5z|cc-pv6z|svp|sv|tzvp|tzv|def2svpp|def2svp|def2sv|def2tzvpp|def2tzvp|def2tzv|def2qzvpp|def2qzvp|def2qzv|qzvp|midix|epr-iii|epr-ii|ugbs|mtsmall|w06|fit|notfit|auto)\\b",
-			"name": "support.function"
-		},
-		"com-method": {
-			"match": "\\b(?i)(hf|mp2|mp3|mp4|mp5|b2plyp|mpw2plyp|ci|b3lyp|b3p86|b3pw91|o3lyp|apfd|apf|wb97xd|lc-whpbe|lc-wpbe|cam-b3lyp|wb97xd|wb97x|wb97|mn15|m11|sogga11x|n12sx|mn12sx|pw6b95d3|pw6b95|m08hx|m06hf|m062x|m06|m052x|m05|pbe1pbe|hseh1pbe|ohse2pbe|ohse1pbe|pbeh1pbe|b1b95|b1lyp|mpw1pw91|mpw1lyp|mpw1pbe|mpw3pbe|b98|b971|b972|tpssh|thcthhyb|bmk|hissbpbe|x3lyp|bhandhlyp|bhandh|iop)\\b",
-			"name": "support.function"
-		},
-		"string-double": {
-			"begin": "\"",
-			"end": "\"",
-			"name": "string.quoted.double"
-		},
-		"string-single": {
-			"begin": "'",
-			"end": "'",
-			"name": "string.quoted.single"
 		},
 		"number": {
-			"match": "(\\+|-)?(\\d*(\\.\\d+)|\\d+)",
+			"match": "(?i)(?<![\\w.])[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[ed][+-]?\\d+)?",
 			"name": "constant.numeric.gjf"
-		},
-		"atom": {
-			"match": "\\b(H|D|T|He|Li|Be|B|C|N|O|F|Ne|Na|Mg|Al|Si|P|S|Cl|Ar|K|Ca|Sc|Ti|V|Cr|Mn|Fe|Co|Ni|Cu|Zn|Ga|Ge|As|Se|Br|Kr|Rb|Sr|Y|Zr|Nb|Mo|Tc|Ru|Rh|Pd|Ag|Cd|In|Sn|Sb|Te|I|Xe|Cs|Ba|La|Ce|Pr|Nd|Pm|Sm|Eu|Gd|Tb|Dy|Ho|Er|Tm|Yb|Lu|Hf|Ta|W|Re|Os|Ir|Pt|Au|Hg|Tl|Pb|Bi|Po|At|Rn|Fr|Ra|Ac|Th|Pa|U|Np|Pu|Am|Cm|Bk|Cf|Es|Fm|Md|No|Lr|Rf|Db|Sg|Bh|Hs|Mt|Ds|Rg|Cn|Nh|Fl|Mc|Lv|Ts|Og)\\b",
-			"name": "constant.language.gjf"
-		},
-		"comment": {
-			"match": "^!.*$",
-			"name": "comment.line.gjf"
 		}
-	},
-	"scopeName": "source.gjf"
+	}
 }

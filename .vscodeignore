@@ -1,4 +1,10 @@
 .vscode/**
 .vscode-test/**
+.vscode-test-web/**
+tools/**
+tests/**
+src/**
+node_modules/**
+package-lock.json
 .gitignore
 vsc-extension-quickstart.md
