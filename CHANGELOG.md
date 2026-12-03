@@ -1,5 +1,9 @@
 # Change Log
 
+## [0.2.0]
+
+- Hover over extra input to see its expected section and use Go to Definition to navigate between a route item and its blocks in the current Link1 job.
+
 ## [0.1.0]
 
 - Suggest route keywords, methods, basis sets and keyword options using BaneLib WebAssembly.

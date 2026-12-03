@@ -19,7 +19,7 @@ exports.run = async function () {
     ];
     const doc = await vscode.workspace.openTextDocument({ language: "gjf", content: lines.join("\r\n") });
     const editor = await vscode.window.showTextDocument(doc);
-    const ext = vscode.extensions.getExtension("mizu-bai.gaussian-input-file");
+    const ext = vscode.extensions.getExtension("bane-dysta.banelib-gjf");
     await ext.activate();
 
     async function completions(line, column) {
@@ -52,4 +52,33 @@ exports.run = async function () {
         "Expected a correctly located warning in the second Link1 job after non-BMP text");
     check(await editor.edit(edit => edit.replace(doc.lineAt(11).range, " freq")), "Edit failed");
     await waitFor(() => warnings().every(d => d.range.start.line < 10), "A stale diagnostic remained in the fixed job");
+
+    const jobs = ["#p SCRF=Read ! 😀", " HF/GenECP Opt=ModR", "", "title", "", "0 1", "H 0 0 0", "",
+        "B 1 2 F", "", "eps=78.4", "", "ecp block", "", "--Link1--", "# geom=allcheck SCRF=Read",
+        "", "eps=4"];
+    const input = await vscode.workspace.openTextDocument({ language: "gjf", content: jobs.join("\r\n") });
+    const extraEditor = await vscode.window.showTextDocument(input);
+    async function destinations(line, column = 1) {
+        const found = await vscode.commands.executeCommand("vscode.executeDefinitionProvider", input.uri,
+            new vscode.Position(line, column));
+        return (found ?? []).map(location => location.targetRange ?? location.range);
+    }
+    const basis = await destinations(1, 5);
+    check(basis.length === 2 && basis[0].start.line === 10 && basis[1].start.line === 12,
+        "GenECP must locate both expected blocks in this job");
+    const back = await destinations(10);
+    check(back.length === 1 && input.getText(back[0]) === "HF/GenECP",
+        "The misplaced solvent text still occupies the basis slot");
+    const hover = await vscode.commands.executeCommand("vscode.executeHoverProvider", input.uri, new vscode.Position(10, 1));
+    const hoverText = hover.flatMap(h => h.contents.map(c => c.value ?? c)).join("\n").replace(/&nbsp;/g, " ");
+    check(hoverText.includes("Basis set specification") && hoverText.includes("GenECP"),
+        "Missing expected basis or route owner in hover: " + hoverText);
+    const second = await destinations(17);
+    check(second.length === 1 && second[0].start.line === 15 && input.getText(second[0]) === "SCRF=Read",
+        "AllCheck section owner must be in the second Link1 route");
+    check((await destinations(9, 0)).length === 0, "Blank separator has no owner");
+    check(await extraEditor.edit(edit => edit.replace(input.lineAt(1).range, " HF/STO-3G Opt=ModR")), "Route edit failed");
+    const after = await destinations(10);
+    check(after.length === 1 && after[0].start.line === 0 && input.getText(after[0]) === "SCRF=Read",
+        "Changed route must invalidate the expected slots immediately");
 };

@@ -1,9 +1,10 @@
 {
-	"name": "gaussian-input-file",
-	"displayName": "Gaussian Input File (gjf)",
-	"description": "Gaussian input highlighting, route completion and diagnostics",
-	"version": "0.1.0",
-	"publisher": "mizu-bai",
+	"name": "banelib-gjf",
+	"displayName": "BaneLib Gaussian Input Support",
+	"description": "Gaussian input highlighting, route completion, diagnostics and extra input navigation",
+	"version": "0.2.0",
+	"publisher": "bane-dysta",
+	"license": "SEE LICENSE IN LICENSE.txt",
 	"engines": {
 		"vscode": "^1.64.0"
 	},
@@ -50,11 +51,11 @@
 		]
 	},
 	"bugs": {
-		"url": "https://github.com/mizu-bai/VSCode-Gaussian-Input-File-Support/issues"
+		"url": "https://github.com/bane-dysta/VSCode-Gaussian-Input-File-Support/issues"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/mizu-bai/VSCode-Gaussian-Input-File-Support"
+		"url": "https://github.com/bane-dysta/VSCode-Gaussian-Input-File-Support"
 	},
-	"homepage": "https://github.com/mizu-bai/VSCode-Gaussian-Input-File-Support/blob/main/README.md"
+	"homepage": "https://github.com/bane-dysta/VSCode-Gaussian-Input-File-Support/blob/main/README.md"
 }

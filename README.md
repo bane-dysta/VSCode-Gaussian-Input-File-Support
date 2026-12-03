@@ -1,4 +1,4 @@
-# Gaussian Input File Support - using banelib
+# BaneLib Gaussian Input Support
 
 Open a Gaussian input file (`.gjf` or `.com`) in Visual Studio Code to highlight Link 0 directives, route sections and molecular coordinates.
 
@@ -8,9 +8,13 @@ Route highlighting continues across lines and restarts for each Link1 job. It co
 
 While editing a route, press **Ctrl+Space** to request suggestions. Type `HF/def2` to see matching basis sets, or `Opt=(Cal` to see optimization options such as `calcfc`. Warnings for ambiguous abbreviations and unrecognized route tokens appear in the editor and in the Problems panel. Each Link1 job is checked separately. The bundled BaneLib WebAssembly module runs locally.
 
+## Extra input blocks
+
+Hover over an extra input block to see what Gaussian expects at that position in the current Link1 job. Press **F12** to jump to the route item that requests it. Press **F12** on a route item to find its blocks. For example, `HF/GenECP` can take you to both the basis set and ECP specifications. If a block is missing, each subsequent block takes the next expected position.
+
 ## Building the editor module
 
-With Emscripten active, configure a BaneLib source tree that includes the `banelib_gjf_wasm` target (2.0.1rc12 or later). From the extension checkout, run:
+With Emscripten active, configure a BaneLib source tree with the GJF section navigation interface (2.0.1rc13 or later). From the extension checkout, run:
 
 ```sh
 emcmake cmake -S ../banelib -B ../banelib/build/wasm -DCMAKE_BUILD_TYPE=MinSizeRel \

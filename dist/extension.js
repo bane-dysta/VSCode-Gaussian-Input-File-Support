@@ -1240,7 +1240,17 @@ async function Module(moduleArg = {}) {
     memory = wasmMemory = wasmExports2["oa"];
     __indirect_function_table = wasmTable = wasmExports2["sa"];
   }
-  var wasmImports = { q: ___cxa_begin_catch, t: ___cxa_end_catch, a: ___cxa_find_matching_catch_2, h: ___cxa_find_matching_catch_3, N: ___cxa_rethrow, p: ___cxa_throw, _: ___cxa_uncaught_exceptions, c: ___resumeException, M: ___syscall_fcntl64, U: ___syscall_getcwd, Y: ___syscall_ioctl, Z: ___syscall_openat, aa: ___syscall_readlinkat, T: ___syscall_stat64, S: __abort_js, P: __embind_register_bigint, ia: __embind_register_bool, ga: __embind_register_emval, O: __embind_register_float, R: __embind_register_function, w: __embind_register_integer, r: __embind_register_memory_view, ha: __embind_register_std_string, F: __embind_register_std_wstring, ja: __embind_register_void, D: __emval_create_invoker, na: __emval_decref, ka: __emval_incref, C: __emval_invoke, Q: __emval_new_array, E: __emval_new_cstring, G: __emval_new_object, la: __emval_run_destructors, ma: __emval_set_property, V: __tzset_js, $: _emscripten_resize_heap, ba: _environ_get, ca: _environ_sizes_get, K: _fd_close, W: _fd_read, X: _fd_seek, L: _fd_write, H: invoke_diii, I: invoke_fiii, j: invoke_i, f: invoke_ii, d: invoke_iii, g: invoke_iiii, m: invoke_iiiii, l: invoke_iiiiii, v: invoke_iiiiiii, J: invoke_iiiiiiii, A: invoke_iiiiiiiiiiii, fa: invoke_ji, B: invoke_jiiii, k: invoke_v, n: invoke_vi, e: invoke_vii, b: invoke_viii, i: invoke_viiii, u: invoke_viiiii, o: invoke_viiiiii, s: invoke_viiiiiii, y: invoke_viiiiiiiii, x: invoke_viiiiiiiiii, z: invoke_viiiiiiiiiiiiiii, ea: invoke_vij, da: _llvm_eh_typeid_for };
+  var wasmImports = { q: ___cxa_begin_catch, s: ___cxa_end_catch, a: ___cxa_find_matching_catch_2, i: ___cxa_find_matching_catch_3, P: ___cxa_rethrow, p: ___cxa_throw, $: ___cxa_uncaught_exceptions, d: ___resumeException, O: ___syscall_fcntl64, V: ___syscall_getcwd, Z: ___syscall_ioctl, _: ___syscall_openat, ba: ___syscall_readlinkat, U: ___syscall_stat64, T: __abort_js, R: __embind_register_bigint, ia: __embind_register_bool, ga: __embind_register_emval, Q: __embind_register_float, I: __embind_register_function, w: __embind_register_integer, r: __embind_register_memory_view, ha: __embind_register_std_string, H: __embind_register_std_wstring, ja: __embind_register_void, A: __emval_create_invoker, na: __emval_decref, ka: __emval_incref, z: __emval_invoke, S: __emval_new_array, B: __emval_new_cstring, G: __emval_new_object, la: __emval_run_destructors, ma: __emval_set_property, W: __tzset_js, aa: _emscripten_resize_heap, ca: _environ_get, da: _environ_sizes_get, M: _fd_close, X: _fd_read, Y: _fd_seek, N: _fd_write, J: invoke_diii, K: invoke_fiii, k: invoke_i, f: invoke_ii, e: invoke_iii, g: invoke_iiii, m: invoke_iiiii, l: invoke_iiiiii, v: invoke_iiiiiii, L: invoke_iiiiiiii, D: invoke_iiiiiiiiiiii, fa: invoke_ji, E: invoke_jiiii, j: invoke_v, n: invoke_vi, c: invoke_vii, b: invoke_viii, h: invoke_viiii, u: invoke_viiiii, o: invoke_viiiiii, t: invoke_viiiiiii, y: invoke_viiiiiiiii, x: invoke_viiiiiiiiii, C: invoke_viiiiiiiiiiiiiii, ea: invoke_vij, F: _llvm_eh_typeid_for };
+  function invoke_ii(index, a1) {
+    var sp = stackSave();
+    try {
+      return getWasmTableEntry(index)(a1);
+    } catch (e) {
+      stackRestore(sp);
+      if (e !== e + 0) throw e;
+      _setThrew(1, 0);
+    }
+  }
   function invoke_i(index) {
     var sp = stackSave();
     try {
@@ -1261,10 +1271,10 @@ async function Module(moduleArg = {}) {
       _setThrew(1, 0);
     }
   }
-  function invoke_ii(index, a1) {
+  function invoke_iii(index, a1, a2) {
     var sp = stackSave();
     try {
-      return getWasmTableEntry(index)(a1);
+      return getWasmTableEntry(index)(a1, a2);
     } catch (e) {
       stackRestore(sp);
       if (e !== e + 0) throw e;
@@ -1275,16 +1285,6 @@ async function Module(moduleArg = {}) {
     var sp = stackSave();
     try {
       getWasmTableEntry(index)(a1, a2);
-    } catch (e) {
-      stackRestore(sp);
-      if (e !== e + 0) throw e;
-      _setThrew(1, 0);
-    }
-  }
-  function invoke_iii(index, a1, a2) {
-    var sp = stackSave();
-    try {
-      return getWasmTableEntry(index)(a1, a2);
     } catch (e) {
       stackRestore(sp);
       if (e !== e + 0) throw e;
@@ -1341,6 +1341,16 @@ async function Module(moduleArg = {}) {
       _setThrew(1, 0);
     }
   }
+  function invoke_viiiii(index, a1, a2, a3, a4, a5) {
+    var sp = stackSave();
+    try {
+      getWasmTableEntry(index)(a1, a2, a3, a4, a5);
+    } catch (e) {
+      stackRestore(sp);
+      if (e !== e + 0) throw e;
+      _setThrew(1, 0);
+    }
+  }
   function invoke_viiiiii(index, a1, a2, a3, a4, a5, a6) {
     var sp = stackSave();
     try {
@@ -1351,10 +1361,20 @@ async function Module(moduleArg = {}) {
       _setThrew(1, 0);
     }
   }
-  function invoke_viiiii(index, a1, a2, a3, a4, a5) {
+  function invoke_iiiii(index, a1, a2, a3, a4) {
     var sp = stackSave();
     try {
-      getWasmTableEntry(index)(a1, a2, a3, a4, a5);
+      return getWasmTableEntry(index)(a1, a2, a3, a4);
+    } catch (e) {
+      stackRestore(sp);
+      if (e !== e + 0) throw e;
+      _setThrew(1, 0);
+    }
+  }
+  function invoke_iiiiiii(index, a1, a2, a3, a4, a5, a6) {
+    var sp = stackSave();
+    try {
+      return getWasmTableEntry(index)(a1, a2, a3, a4, a5, a6);
     } catch (e) {
       stackRestore(sp);
       if (e !== e + 0) throw e;
@@ -1372,16 +1392,6 @@ async function Module(moduleArg = {}) {
       return 0n;
     }
   }
-  function invoke_iiiii(index, a1, a2, a3, a4) {
-    var sp = stackSave();
-    try {
-      return getWasmTableEntry(index)(a1, a2, a3, a4);
-    } catch (e) {
-      stackRestore(sp);
-      if (e !== e + 0) throw e;
-      _setThrew(1, 0);
-    }
-  }
   function invoke_vij(index, a1, a2) {
     var sp = stackSave();
     try {
@@ -1396,16 +1406,6 @@ async function Module(moduleArg = {}) {
     var sp = stackSave();
     try {
       getWasmTableEntry(index)(a1, a2, a3, a4, a5, a6, a7, a8, a9);
-    } catch (e) {
-      stackRestore(sp);
-      if (e !== e + 0) throw e;
-      _setThrew(1, 0);
-    }
-  }
-  function invoke_iiiiiii(index, a1, a2, a3, a4, a5, a6) {
-    var sp = stackSave();
-    try {
-      return getWasmTableEntry(index)(a1, a2, a3, a4, a5, a6);
     } catch (e) {
       stackRestore(sp);
       if (e !== e + 0) throw e;
@@ -1531,37 +1531,85 @@ var banelib_gjf_default = Module;
 
 // src/extension.js
 var vscode = __toESM(require("vscode"));
-function routeRanges(doc) {
-  const ranges = [];
-  let first = -1;
-  let waiting = true;
+function collectJobs(doc) {
+  const jobs = [];
+  let first = -1, last = -1;
   for (let line = 0; line < doc.lineCount; ++line) {
     const text = doc.lineAt(line).text;
-    const link = /^\s*--link1--\s*$/i.test(text);
-    if (first >= 0 && (link || !text.trim())) {
-      ranges.push(new vscode.Range(new vscode.Position(first, 0), doc.lineAt(line - 1).range.end));
-      first = -1;
-    }
-    if (link) waiting = true;
-    else if (waiting && /^\s*#/.test(text)) {
+    if (/^\s*--link1--\s*$/i.test(text)) {
+      finish(line - 1);
+      first = last = -1;
+    } else if (first < 0 && /^\s*#/.test(text)) {
       first = line;
-      waiting = false;
+    } else if (first >= 0 && last < 0 && !text.trim()) {
+      last = line - 1;
     }
   }
-  if (first >= 0) ranges.push(new vscode.Range(new vscode.Position(first, 0), doc.lineAt(doc.lineCount - 1).range.end));
-  return ranges;
+  finish(doc.lineCount - 1);
+  return jobs;
+  function finish(end) {
+    if (first < 0) return;
+    const route = new vscode.Range(new vscode.Position(first, 0), doc.lineAt(last < 0 ? end : last).range.end);
+    jobs.push({ route, end });
+  }
 }
 async function activate(context) {
   const uri = vscode.Uri.joinPath(context.extensionUri, "dist", "banelib-gjf.wasm");
   const wasm = await banelib_gjf_default({ wasmBinary: await vscode.workspace.fs.readFile(uri), locateFile: () => uri.toString() });
   const cache = /* @__PURE__ */ new WeakMap();
-  function routes(doc) {
+  function jobs(doc) {
     const previous = cache.get(doc);
-    if (previous && previous.version === doc.version) return previous.ranges;
-    const ranges = routeRanges(doc);
-    cache.set(doc, { version: doc.version, ranges });
-    return ranges;
+    if (previous && previous.version === doc.version) return previous.jobs;
+    const result = collectJobs(doc);
+    cache.set(doc, { version: doc.version, jobs: result });
+    return result;
   }
+  function blocksAt(doc, position) {
+    const job = jobs(doc).find((j) => j.route.start.line <= position.line && position.line <= j.end);
+    if (!job || job.route.end.line === job.end) return [];
+    if (!job.blocks) {
+      const base = doc.offsetAt(job.route.start);
+      const first = job.route.end.line + 1;
+      const tail = new vscode.Range(new vscode.Position(first, 0), doc.lineAt(job.end).range.end);
+      job.blocks = wasm.locateExtraInputs(doc.getText(job.route), doc.getText(tail)).map((block) => ({
+        label: block.label,
+        expected: block.expected,
+        range: new vscode.Range(
+          new vscode.Position(first + block.firstLine, 0),
+          doc.lineAt(first + block.lastLine).range.end
+        ),
+        owners: block.owners.map(({ start, end }) => new vscode.Range(doc.positionAt(base + start), doc.positionAt(base + end)))
+      }));
+    }
+    return job.blocks;
+  }
+  function ownerAt(block, position) {
+    return block.owners.find((range) => range.contains(position) && position.isBefore(range.end));
+  }
+  const hover = vscode.languages.registerHoverProvider("gjf", {
+    provideHover(doc, position) {
+      const blocks = blocksAt(doc, position);
+      const block = blocks.find((b) => b.range.contains(position));
+      if (block) {
+        const owners = block.owners.map((range) => doc.getText(range)).join(", ");
+        const message = block.expected ? "Expected input: " + block.label + (owners ? "\nRoute: " + owners : "") : "Extra input beyond the sections expected for this job.";
+        return new vscode.Hover(new vscode.MarkdownString().appendText(message), block.range);
+      }
+      const targets = blocks.filter((b) => ownerAt(b, position));
+      if (targets.length) {
+        const message = targets.map((b) => b.label + " (line " + (b.range.start.line + 1) + ")").join("\n");
+        return new vscode.Hover(new vscode.MarkdownString().appendText(message), ownerAt(targets[0], position));
+      }
+    }
+  });
+  const definitions = vscode.languages.registerDefinitionProvider("gjf", {
+    provideDefinition(doc, position) {
+      const blocks = blocksAt(doc, position);
+      const block = blocks.find((b) => b.range.contains(position));
+      const targets = block ? block.owners : blocks.filter((b) => ownerAt(b, position)).map((b) => b.range);
+      return targets.map((range) => new vscode.Location(doc.uri, range));
+    }
+  });
   const kinds = {
     keyword: vscode.CompletionItemKind.Keyword,
     option: vscode.CompletionItemKind.EnumMember,
@@ -1570,7 +1618,7 @@ async function activate(context) {
   };
   const completions = vscode.languages.registerCompletionItemProvider("gjf", {
     provideCompletionItems(doc, position) {
-      const range = routes(doc).find((section) => section.contains(position));
+      const range = jobs(doc).find((job) => job.route.contains(position))?.route;
       if (!range) return;
       const before = doc.getText(new vscode.Range(range.start, position));
       const { prefixLength, items } = wasm.completeRoute(before);
@@ -1590,7 +1638,7 @@ async function activate(context) {
   const timers = /* @__PURE__ */ new Map();
   function update(doc) {
     const messages = [];
-    for (const range of routes(doc)) {
+    for (const { route: range } of jobs(doc)) {
       const base = doc.offsetAt(range.start);
       for (const warning of wasm.diagnoseRoute(doc.getText(range))) {
         const location = new vscode.Range(doc.positionAt(base + warning.start), doc.positionAt(base + warning.end));
@@ -1616,6 +1664,8 @@ async function activate(context) {
   }
   context.subscriptions.push(
     completions,
+    hover,
+    definitions,
     diagnostics,
     vscode.workspace.onDidOpenTextDocument(schedule),
     vscode.workspace.onDidChangeTextDocument((event) => schedule(event.document)),
